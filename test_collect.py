@@ -22,6 +22,28 @@ class Pipeline(unittest.TestCase):
             req=req,
         )
 
+    def test_429_pauses_employer_for_this_run(self):
+        host = "example.org"
+        url = "https://" + host + "/jobs"
+        self.addCleanup(c.links.blocked.discard, host)
+        with patch.object(c.request, "urlopen", side_effect=urllib.error.HTTPError(url, 429, "limited", {}, None)) as call:
+            with self.assertRaises(urllib.error.HTTPError):
+                c.get(url)
+            with self.assertRaises(ValueError):
+                c.get(url)
+            self.assertEqual(call.call_count, 1)
+
+    def test_prior_closure_survives_ambiguous_result(self):
+        index = {}
+        ok = dict(name="One", status="OK", read=1)
+        def run(old, result):
+            r = dict(self.listing(), verification=result, verified=result=="Verified", checkedAt=self.stamp)
+            return c.merge(old, index, [(ok,[r])], self.stamp)
+        a = run({}, "Expired")
+        b = run(a, "Unconfirmed")
+        self.assertEqual(b["rows"][0]["state"], "Expired")
+        self.assertEqual(run(b,"Verified")["rows"][0]["state"], "Active")
+
     def test_sources(self):
         self.assertTrue(c.suitable("Junior Java Developer", "Chennai, Bengaluru"))
         self.assertFalse(c.suitable("Senior Java Developer", "Bangalore"))

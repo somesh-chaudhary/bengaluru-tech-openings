@@ -1659,5 +1659,424 @@
     "query": "Bangalore",
     "track": " · Early careers",
     "adapter": "Workday"
+  },
+  {
+    "adapter": "Ashby",
+    "company": "OpenAI",
+    "board": "OpenAI"
+  },
+  {
+    "adapter": "Ashby",
+    "company": "Airwallex",
+    "board": "airwallex"
+  },
+  {
+    "adapter": "Ashby",
+    "company": "Apollo.io",
+    "board": "apollo",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Ashby",
+    "company": "Atlan",
+    "board": "atlan",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Ashby",
+    "company": "Deepgram",
+    "board": "deepgram",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Ashby",
+    "company": "ElevenLabs",
+    "board": "elevenlabs",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Ashby",
+    "company": "Notion",
+    "board": "notion",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Ashby",
+    "company": "Quantcast",
+    "board": "quantcast",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Ashby",
+    "company": "Sophos",
+    "board": "sophos",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Ashby",
+    "company": "Zapier",
+    "board": "zapier",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Addepar",
+    "board": "addepar1",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Adyen",
+    "board": "adyen",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Agoda",
+    "board": "agoda",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Alpaca",
+    "board": "alpaca",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Appen",
+    "board": "appen",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Appian Corporation",
+    "board": "appian",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Avathon",
+    "board": "avathon"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Axon",
+    "board": "axon",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "BitGo",
+    "board": "bitgo",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Block",
+    "board": "block",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Bloomreach",
+    "board": "bloomreach",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Bottomline",
+    "board": "bottomlinetechnologies",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Brave",
+    "board": "brave",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Braze",
+    "board": "braze",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Bugcrowd",
+    "board": "bugcrowd",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Cision",
+    "board": "cision",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Coinbase",
+    "board": "coinbase",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Deliveroo",
+    "board": "deliveroo",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "dunnhumby",
+    "board": "dunnhumby",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "EDB",
+    "board": "edb",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Fastly",
+    "board": "fastly"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Flexport",
+    "board": "flexport",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "FourKites",
+    "board": "fourkites",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Graviton Research Capital LLP",
+    "board": "gravitonresearchcapital",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "HighRadius",
+    "board": "highradius",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Hootsuite",
+    "board": "hootsuite",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "IMC",
+    "board": "imc",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "AQR India",
+    "board": "india"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Innodata Inc.",
+    "board": "innodatainc",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Ivalua",
+    "board": "ivalua",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "LG Electronics",
+    "board": "lgelectronics",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Mitratech",
+    "board": "mitratech",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Natera",
+    "board": "natera",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "NICE",
+    "board": "nice",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Observe.AI",
+    "board": "observeai"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Qube Research & Technologies",
+    "board": "quberesearchandtechnologies",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Sezzle",
+    "board": "sezzle",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "SingleStore",
+    "board": "singleStore",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "SirionLabs Pte Ltd",
+    "board": "sirionlabspteltd",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "StarTree",
+    "board": "startree",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "WorldQuant",
+    "board": "worldquant",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Yext",
+    "board": "yext",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "YugabyteDB",
+    "board": "yugabyte",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "CSC Generation",
+    "board": "cscgeneration-2",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Firework",
+    "board": "fireworkhq",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "HighLevel",
+    "board": "gohighlevel",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "H1",
+    "board": "h1",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "ION Group",
+    "board": "ion",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Matillion",
+    "board": "matillion",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Mindtickle",
+    "board": "mindtickle"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Pattern",
+    "board": "pattern",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Reply",
+    "board": "reply",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "ShyftLabs",
+    "board": "shyftlabs",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Sonatype",
+    "board": "sonatype",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Xsolla",
+    "board": "xsolla",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Z1 Tech",
+    "board": "z1tech",
+    "track": " · India watch"
+  },
+  {
+    "adapter": "Workable",
+    "company": "Allucent",
+    "board": "allucent"
+  },
+  {
+    "adapter": "Workable",
+    "company": "Leena AI",
+    "board": "leena-ai"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "company": "Grab",
+    "board": "Grab"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "company": "Keenfinity",
+    "board": "Keenfinity"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "company": "Konecranes",
+    "board": "Konecranes"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "company": "Ramboll",
+    "board": "Ramboll3"
   }
 ]

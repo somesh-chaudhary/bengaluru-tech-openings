@@ -64,9 +64,11 @@ def get(url, payload=None):
             ) as response:
                 return json.load(response)
         except error.HTTPError as exc:
-            if exc.code == 429 and n == 2:
+            if exc.code == 429:
+                # Stop requests to this host for this run. Never rotate around a limit.
                 links.blocked.add(host)
-            if exc.code not in [429, 500, 502, 503, 504] or n == 2:
+                raise
+            if exc.code not in [500, 502, 503, 504] or n == 2:
                 raise
             wait = exc.headers.get("Retry-After", "")
             if wait and (not wait.isdigit() or int(wait) > 45):
@@ -382,7 +384,8 @@ def workday(src):
                 dict(appliedFacets={}, limit=20, offset=offset, searchText=query),
             )
             for o in data["jobPostings"]:
-                pool[o["externalPath"]] = o
+                if o.get("externalPath"):
+                    pool[o["externalPath"]] = o
             if not data["jobPostings"] or offset + 20 >= data["total"]:
                 break
         if data["total"] > 40:
@@ -392,7 +395,8 @@ def workday(src):
                     dict(appliedFacets={}, limit=20, offset=0, searchText=term),
                 )
                 for o in results["jobPostings"]:
-                    pool[o["externalPath"]] = o
+                    if o.get("externalPath"):
+                        pool[o["externalPath"]] = o
     for path, o in pool.items():
         if not path.startswith("/job/") or ".." in path:
             yield None
@@ -574,6 +578,12 @@ def merge(previous, index, batches, stamp):
                 if (rows[key]["verified"], len(rows[key]["description"])) >= (j["verified"], len(j["description"])):
                     continue
             seen.add(key)
+            # An ambiguous repeat check does not prove a previously closed role reopened.
+            prior = rows.get(key, {})
+            if (prior.get("state") == "Expired" and j.get("verification") == "Unconfirmed"):
+                j = dict(j, verification="Expired", verified=False,
+                         checkReason="Previous closure, recheck inconclusive",
+                         checkedAt=prior.get("checkedAt", j.get("checkedAt")))
             rows[key] = dict(
                 j,
                 id=key,
@@ -656,10 +666,13 @@ def main():
     target = ROOT / "jobs.json"
     ledger = ROOT / "identities.json"
     index = load(ledger, {})
-    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
-        batches = list(pool.map(scan, config))
+    # Start independent destination checks as soon as each board returns.
+    # All workers share per-host pacing and stop on rate-limit responses.
+    with (concurrent.futures.ThreadPoolExecutor(max_workers=6) as readers,
+          concurrent.futures.ThreadPoolExecutor(max_workers=6) as checks):
         futures = [
-            (h, [(pool.submit(inspect, r)) for r in items]) for h, items in batches
+            (h, [checks.submit(inspect, r) for r in items])
+            for h, items in readers.map(scan, config)
         ]
         batches = []
         for h, fs in futures:
