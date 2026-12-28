@@ -101,5 +101,37 @@ class Pipeline(unittest.TestCase):
                 )
 
 
+
+
+class DestinationTests(unittest.TestCase):
+    def test_roles_not_domain_only(self):
+        j = {"title":"Java Engineer","source":"Lever","url":"https://jobs.lever.co/example/job123/apply","jid":"job123"}
+        def result(text,url=j['url']):
+            return c.links.classify(j,url,text)[0]
+        page='<title>Java Engineer</title><form id="application"></form>'
+        self.assertEqual(result(page),"Verified")
+        self.assertEqual(result(page,'https://example.org/careers'),"Generic")
+        self.assertEqual(result("<title>Open Roles</title>"),"Generic")
+        self.assertEqual(result("<title>Access denied</title>"),"Unconfirmed")
+        self.assertEqual(result("<h1>Java Engineer</h1>"),"Unconfirmed")
+        self.assertEqual(result("This job ad has expired"),"Expired")
+        self.assertEqual(result(page.replace("Java","Python")),"Unconfirmed")
+
+    def test_blocked_is_not_expired(self):
+        j={"title":"Graduate","url":"https://example.org/123","expires":"","verified":True}
+        with patch.object(c.links,'safe',side_effect=urllib.error.HTTPError(j["url"],403,"denied",{},None)):
+            c.links.verify(j)
+        self.assertEqual(j["verification"],"Unconfirmed")
+        self.assertFalse(j["verified"])
+
+    def test_new_grad_ranking_and_coverage(self):
+        for title in ["Graduate Engineer Trainee","Software Engineer I","Embedded Systems Intern","Associate Software Engineer","2027 Graduate Analyst","AI Research Intern"]:
+            self.assertTrue(c.suitable(title,"Bengaluru"))
+            self.assertEqual(c.rank(title),0)
+        sources=json.loads((c.ROOT/"sources.json").read_text())
+        self.assertTrue(all(r["adapter"] in c.ADAPTERS for r in sources))
+        self.assertGreaterEqual(len(set(r["company"] for r in sources)),200)
+
+
 if __name__ == "__main__":
     unittest.main()

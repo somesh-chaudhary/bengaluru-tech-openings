@@ -46,6 +46,9 @@ def get(url, payload=None):
     host = parse.urlsplit(url).hostname
     for n in range(3):
         try:
+            # Workday tenants share infrastructure and rate limits.
+            if host.endswith(".myworkdayjobs.com"):
+                links.pace("workday-cxs", 0.85)
             links.pace(host, 0.24)
             with request.urlopen(
                 request.Request(
@@ -373,7 +376,7 @@ def workday(src):
     base = host + "/wday/cxs/" + tenant + "/" + site
     pool = {}
     for query in (src["query"],):
-        for offset in range(0, 80, 20):
+        for offset in range(0, 40, 20):
             data = get(
                 base + "/jobs",
                 dict(appliedFacets={}, limit=20, offset=offset, searchText=query),
@@ -382,8 +385,8 @@ def workday(src):
                 pool[o["externalPath"]] = o
             if not data["jobPostings"] or offset + 20 >= data["total"]:
                 break
-        if data["total"] > 80:
-            for term in ("Intern", "Graduate", "Associate"):
+        if data["total"] > 40:
+            for term in ("Intern", "Graduate"):
                 results = get(
                     base + "/jobs",
                     dict(appliedFacets={}, limit=20, offset=0, searchText=term),
@@ -568,7 +571,7 @@ def merge(previous, index, batches, stamp):
             entry.setdefault("first", today)
             if key in seen:
                 duplicates += 1
-                if len(rows[key]["description"]) >= len(j["description"]):
+                if (rows[key]["verified"], len(rows[key]["description"])) >= (j["verified"], len(j["description"])):
                     continue
             seen.add(key)
             rows[key] = dict(
