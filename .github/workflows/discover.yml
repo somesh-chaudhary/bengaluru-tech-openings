@@ -1,0 +1,48 @@
+name: Bengaluru job discovery
+on:
+  schedule:
+    - cron: '53 2 * * *' # Daily at 08:23 IST including Sunday. Leave time for queues and checks.
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - collect.py
+      - verification.py
+      - sources.json
+      - run.txt
+permissions:
+  contents: write
+concurrency:
+  group: public-job-feed
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 32
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Test collector
+        run: python3 -m unittest -q
+      - name: Collect public vacancies and check destinations
+        id: collect
+        continue-on-error: true
+        run: python3 -u collect.py
+      - name: Publish only public data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -s jobs.json && test -s identities.json
+          python3 -c 'import json; d=json.load(open("jobs.json")); assert d.get("runId")==str("${{ github.run_id }}"); print("Connected:",d["connected"],"Unique:",d["unique"],"Success:",d["success"])' >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- jobs.json identities.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh public vacancy feed"
+            git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+          fi
+      - name: Signal a failed scan after preserving the previous report
+        if: steps.collect.outcome == 'failure'
+        run: exit 1
