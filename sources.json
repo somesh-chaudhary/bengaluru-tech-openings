@@ -1,0 +1,1663 @@
+[
+  {
+    "adapter": "Greenhouse",
+    "company": "Stripe",
+    "board": "stripe"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Razorpay",
+    "board": "razorpaysoftwareprivatelimited"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Groww",
+    "board": "groww"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Rubrik",
+    "board": "rubrik"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Okta",
+    "board": "okta"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Databricks",
+    "board": "databricks"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "MongoDB",
+    "board": "mongodb"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Netskope",
+    "board": "netskope"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Twilio",
+    "board": "twilio"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "GitLab",
+    "board": "gitlab"
+  },
+  {
+    "adapter": "Lever",
+    "company": "CRED",
+    "board": "cred"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Zeta",
+    "board": "zeta"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "company": "Bosch",
+    "board": "BoschGroup"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "company": "Freshworks",
+    "board": "Freshworks"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "company": "Western Digital",
+    "board": "WesternDigital"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "company": "ServiceNow",
+    "board": "ServiceNow"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "company": "SAP",
+    "board": "SAP"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "FalconX",
+    "board": "falconx"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Pure Storage",
+    "board": "purestorage"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Harness",
+    "board": "harnessinc"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "OneTrust",
+    "board": "onetrust"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Zscaler",
+    "board": "zscaler"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "InMobi",
+    "board": "inmobi"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Glance",
+    "board": "glance"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Toast",
+    "board": "toast"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "ZoomInfo",
+    "board": "zoominfo"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "SeekOut",
+    "board": "seekout"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Vonage",
+    "board": "vonage"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Jumio",
+    "board": "jumio"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Meesho",
+    "board": "meesho"
+  },
+  {
+    "adapter": "Lever",
+    "company": "FamApp",
+    "board": "fampay"
+  },
+  {
+    "adapter": "Lever",
+    "company": "JumpCloud",
+    "board": "jumpcloud"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Nium",
+    "board": "nium"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "HackerRank",
+    "board": "hackerrank"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "Airbnb",
+    "board": "airbnb"
+  },
+  {
+    "adapter": "Greenhouse",
+    "company": "CommerceIQ",
+    "board": "commerceiq"
+  },
+  {
+    "adapter": "Lever",
+    "company": "Paytm",
+    "board": "paytm"
+  },
+  {
+    "adapter": "Ashby",
+    "board": "clickhouse",
+    "company": "ClickHouse"
+  },
+  {
+    "adapter": "Ashby",
+    "board": "sarvam",
+    "company": "Sarvam AI"
+  },
+  {
+    "adapter": "Ashby",
+    "board": "snowflake",
+    "company": "Snowflake"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "66degrees",
+    "company": "66degrees"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "6sense",
+    "company": "6sense"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "aidashinc",
+    "company": "AiDASH, Inc."
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "alphasense",
+    "company": "AlphaSense"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "anaplan",
+    "company": "Anaplan"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "anthropic",
+    "company": "Anthropic"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "arcesiumllc",
+    "company": "Arcesium LLC"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "asteralabs",
+    "company": "Astera Labs"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "aviatrix",
+    "company": "Aviatrix"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "capco",
+    "company": "Capco"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "celonis",
+    "company": "Celonis"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "commvault",
+    "company": "Commvault"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "couchbaseinc",
+    "company": "Couchbase, Inc."
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "datadog",
+    "company": "Datadog"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "earnin",
+    "company": "EarnIn"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "elastic",
+    "company": "Elastic"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "eudia",
+    "company": "Eudia"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "figma",
+    "company": "Figma"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "fivetran",
+    "company": "Fivetran"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "forwardnetworks",
+    "company": "Forward Networks"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "gleanwork",
+    "company": "Glean"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "graphcore",
+    "company": "Graphcore"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "instawork",
+    "company": "Instawork"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "knowbe4",
+    "company": "KnowBe4"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "lighthouse",
+    "company": "Lighthouse"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "mixpanel",
+    "company": "Mixpanel"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "newrelic",
+    "company": "New Relic"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "nexla",
+    "company": "Nexla"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "pingidentity",
+    "company": "Ping Identity"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "point72",
+    "company": "Point72"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "quince",
+    "company": "Quince"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "samsara",
+    "company": "Samsara"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "scopely",
+    "company": "Scopely"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "sitimecorporation",
+    "company": "SiTime Corporation"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "skillzinc",
+    "company": "Skillz Inc"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "smartlyio",
+    "company": "Smartly"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "stockx",
+    "company": "StockX"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "sumologic",
+    "company": "Sumo Logic"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "tenstorrent",
+    "company": "Tenstorrent"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "togetherai",
+    "company": "Together AI"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "veeamsoftware",
+    "company": "Veeam Software"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "verifone",
+    "company": "Verifone"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "wpp",
+    "company": "WPP"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "xometry",
+    "company": "Xometry"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "zetaglobal",
+    "company": "Zeta Global"
+  },
+  {
+    "adapter": "Greenhouse",
+    "board": "zinnov",
+    "company": "Zinnov"
+  },
+  {
+    "adapter": "Lever",
+    "board": "acceldata",
+    "company": "Acceldata"
+  },
+  {
+    "adapter": "Lever",
+    "board": "aeva",
+    "company": "Aeva"
+  },
+  {
+    "adapter": "Lever",
+    "board": "beghouconsulting",
+    "company": "Beghou Consulting"
+  },
+  {
+    "adapter": "Lever",
+    "board": "brillio-2",
+    "company": "Brillio"
+  },
+  {
+    "adapter": "Lever",
+    "board": "getwingapp",
+    "company": "Wing Assistant"
+  },
+  {
+    "adapter": "Lever",
+    "board": "omnidesigntech",
+    "company": "Omni Design Technologies"
+  },
+  {
+    "adapter": "Lever",
+    "board": "parallelwireless",
+    "company": "Parallel Wireless"
+  },
+  {
+    "adapter": "Lever",
+    "board": "pditechnologies",
+    "company": "PDI Technologies"
+  },
+  {
+    "adapter": "Lever",
+    "board": "rws",
+    "company": "RWS"
+  },
+  {
+    "adapter": "Lever",
+    "board": "saviynt",
+    "company": "Saviynt"
+  },
+  {
+    "adapter": "Lever",
+    "board": "veeva",
+    "company": "Veeva Systems"
+  },
+  {
+    "adapter": "Lever",
+    "board": "weloglobal",
+    "company": "Welocalize"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "AECOM2",
+    "company": "AECOM"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "ASSYSTEM",
+    "company": "ASSYSTEM"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "AbbVie",
+    "company": "AbbVie"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "AristaNetworks",
+    "company": "Arista Networks"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "AveryDennison",
+    "company": "Avery Dennison"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "Collabera2",
+    "company": "Collabera"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "Continental",
+    "company": "Continental"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "EVERSANA1",
+    "company": "EVERSANA"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "EgisGroup",
+    "company": "Egis Group"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "Endava",
+    "company": "Endava"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "Eurofins",
+    "company": "Eurofins"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "InformaGroupPlc",
+    "company": "Informa Group Plc."
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "Intuitive",
+    "company": "Intuitive"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "LinkedIn3",
+    "company": "LinkedIn"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "MSXInternational",
+    "company": "MSX International"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "NECSWS",
+    "company": "NECSWS"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "Nexthink",
+    "company": "Nexthink"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "RenesasElectronics",
+    "company": "Renesas Electronics"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "SmithsGroup2",
+    "company": "Smiths Group"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "SopraSteria1",
+    "company": "Sopra Steria"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "Sutherland",
+    "company": "Sutherland"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "SyngentaGroup",
+    "company": "Syngenta Group"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "TheNielsenCompany",
+    "company": "The Nielsen Company"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "TurnerTownsend",
+    "company": "Turner & Townsend"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "Veolia",
+    "company": "Veolia"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "Version1",
+    "company": "Version 1"
+  },
+  {
+    "adapter": "SmartRecruiters",
+    "board": "Wabtec",
+    "company": "Wabtec"
+  },
+  {
+    "adapter": "Workable",
+    "board": "2070health",
+    "company": "2070Health"
+  },
+  {
+    "adapter": "Workable",
+    "board": "apna",
+    "company": "Apna"
+  },
+  {
+    "adapter": "Workable",
+    "board": "exponent-energy",
+    "company": "Exponent Energy"
+  },
+  {
+    "adapter": "Workable",
+    "board": "quanticate",
+    "company": "Quanticate"
+  },
+  {
+    "adapter": "Workday",
+    "board": "jabil.wd5.Jabil_Careers",
+    "query": "Bangalore",
+    "company": "Jabil"
+  },
+  {
+    "adapter": "Workday",
+    "board": "cae.wd3.career",
+    "query": "Bangalore",
+    "company": "CAE"
+  },
+  {
+    "adapter": "Workday",
+    "board": "bristolmyerssquibb.wd5.bms",
+    "query": "Bangalore",
+    "company": "Bristol Myers Squibb"
+  },
+  {
+    "adapter": "Workday",
+    "board": "kbr.wd5.KBR_Careers",
+    "query": "Bangalore",
+    "company": "KBR"
+  },
+  {
+    "adapter": "Workday",
+    "board": "ingrammicro.wd5.IngramMicro",
+    "query": "Bangalore",
+    "company": "Ingram Micro"
+  },
+  {
+    "adapter": "Workday",
+    "board": "nvidia.wd5.NVIDIAExternalCareerSite",
+    "query": "Bangalore",
+    "company": "NVIDIA"
+  },
+  {
+    "adapter": "Workday",
+    "board": "generalmotors.wd5.Careers_GM",
+    "query": "Bengaluru",
+    "company": "General Motors"
+  },
+  {
+    "adapter": "Workday",
+    "board": "marvell.wd1.MarvellCareers",
+    "query": "Bangalore",
+    "company": "Marvell"
+  },
+  {
+    "adapter": "Workday",
+    "board": "boeing.wd1.EXTERNAL_CAREERS",
+    "query": "Bangalore",
+    "company": "Boeing"
+  },
+  {
+    "adapter": "Workday",
+    "board": "globalfoundries.wd1.External",
+    "query": "Bangalore",
+    "company": "GlobalFoundries"
+  },
+  {
+    "adapter": "Workday",
+    "board": "mmc.wd1.MMC",
+    "query": "Bengaluru",
+    "company": "Marsh McLennan"
+  },
+  {
+    "adapter": "Workday",
+    "board": "cat.wd5.CaterpillarCareers",
+    "query": "Bangalore",
+    "company": "Caterpillar"
+  },
+  {
+    "adapter": "Workday",
+    "board": "hp.wd5.EXTEU-AC-CareerSite",
+    "query": "Bangalore",
+    "company": "HP Inc."
+  },
+  {
+    "adapter": "Workday",
+    "board": "philips.wd3.jobs-and-careers",
+    "query": "Bangalore",
+    "company": "Philips"
+  },
+  {
+    "adapter": "Workday",
+    "board": "relx.wd3.relx",
+    "query": "Bangalore",
+    "company": "RELX"
+  },
+  {
+    "adapter": "Workday",
+    "board": "micron.wd1.External",
+    "query": "Bangalore",
+    "company": "Micron Technology"
+  },
+  {
+    "adapter": "Workday",
+    "board": "salesforce.wd12.External_Career_Site",
+    "query": "Bangalore",
+    "company": "Salesforce"
+  },
+  {
+    "adapter": "Workday",
+    "board": "motorolasolutions.wd5.Careers",
+    "query": "Bangalore",
+    "company": "Motorola Solutions"
+  },
+  {
+    "adapter": "Workday",
+    "board": "expedia.wd108.search",
+    "query": "Bangalore",
+    "company": "Expedia Group"
+  },
+  {
+    "adapter": "Workday",
+    "board": "statestreet.wd1.Global",
+    "query": "Bangalore",
+    "company": "State Street"
+  },
+  {
+    "adapter": "Workday",
+    "board": "att.wd1.ATTGeneral",
+    "query": "Bangalore",
+    "company": "AT&T"
+  },
+  {
+    "adapter": "Workday",
+    "board": "autodesk.wd1.Ext",
+    "query": "Bengaluru",
+    "company": "Autodesk"
+  },
+  {
+    "adapter": "Workday",
+    "board": "altera.wd1.altera",
+    "query": "Bangalore",
+    "company": "Altera"
+  },
+  {
+    "adapter": "Workday",
+    "board": "labcorp.wd1.external",
+    "query": "Bangalore",
+    "company": "LabCorp"
+  },
+  {
+    "adapter": "Workday",
+    "board": "q2ebanking.wd5.Q2",
+    "query": "Bangalore",
+    "company": "Q2"
+  },
+  {
+    "adapter": "Workday",
+    "board": "ptc.wd1.ptc",
+    "query": "Bangalore",
+    "company": "PTC"
+  },
+  {
+    "adapter": "Workday",
+    "board": "ms.wd5.External",
+    "query": "Bangalore",
+    "company": "Morgan Stanley"
+  },
+  {
+    "adapter": "Workday",
+    "board": "millerknoll.wd1.MillerKnoll",
+    "query": "Bangalore",
+    "company": "MillerKnoll"
+  },
+  {
+    "adapter": "Workday",
+    "board": "gehc.wd5.GEHC_ExternalSite",
+    "query": "Bangalore",
+    "company": "GE Healthcare"
+  },
+  {
+    "adapter": "Workday",
+    "board": "citi.wd5.2",
+    "query": "Bangalore",
+    "company": "Citi"
+  },
+  {
+    "adapter": "Workday",
+    "board": "gevernova.wd5.vernova_externalsite",
+    "query": "Bangalore",
+    "company": "GE Vernova"
+  },
+  {
+    "adapter": "Workday",
+    "board": "roche.wd3.roche-ext",
+    "query": "Bangalore",
+    "company": "Roche"
+  },
+  {
+    "adapter": "Workday",
+    "board": "moog.wd5.moog_external_career_site",
+    "query": "Bangalore",
+    "company": "Moog"
+  },
+  {
+    "adapter": "Workday",
+    "board": "disney.wd5.disneycareerdc",
+    "query": "Bangalore",
+    "company": "The Walt Disney Company"
+  },
+  {
+    "adapter": "Workday",
+    "board": "fiserv.wd5.ext",
+    "query": "Bengaluru",
+    "company": "Fiserv"
+  },
+  {
+    "adapter": "Workday",
+    "board": "xylem.wd5.xylem-careers",
+    "query": "Bangalore",
+    "company": "Xylem"
+  },
+  {
+    "adapter": "Workday",
+    "board": "cadence.wd1.External_Careers",
+    "query": "Bangalore",
+    "company": "Cadence Design Systems"
+  },
+  {
+    "adapter": "Workday",
+    "board": "iqvia.wd1.IQVIA",
+    "query": "Bangalore",
+    "company": "IQVIA"
+  },
+  {
+    "adapter": "Workday",
+    "board": "dexcom.wd1.Dexcom",
+    "query": "Bangalore",
+    "company": "Dexcom"
+  },
+  {
+    "adapter": "Workday",
+    "board": "wk.wd3.External",
+    "query": "Bangalore",
+    "company": "Wolters Kluwer"
+  },
+  {
+    "adapter": "Workday",
+    "board": "mufgub.wd3.mufg-careers",
+    "query": "Bangalore",
+    "company": "MUFG"
+  },
+  {
+    "adapter": "Workday",
+    "board": "amat.wd1.External",
+    "query": "Bangalore",
+    "company": "Applied Materials"
+  },
+  {
+    "adapter": "Workday",
+    "board": "bakerhughes.wd5.BakerHughes",
+    "query": "Bangalore",
+    "company": "Baker Hughes"
+  },
+  {
+    "adapter": "Workday",
+    "board": "flextronics.wd1.Careers",
+    "query": "Bangalore",
+    "company": "Flex"
+  },
+  {
+    "adapter": "Workday",
+    "board": "viavisolutions.wd1.careers",
+    "query": "Bangalore",
+    "company": "Viavi Solutions"
+  },
+  {
+    "adapter": "Workday",
+    "board": "carrier.wd5.jobs",
+    "query": "Bangalore",
+    "company": "Carrier Global"
+  },
+  {
+    "adapter": "Workday",
+    "board": "aveva.wd3.AVEVA_careers",
+    "query": "Bangalore",
+    "company": "AVEVA"
+  },
+  {
+    "adapter": "Workday",
+    "board": "proofpoint.wd5.proofpointcareers",
+    "query": "Bengaluru",
+    "company": "Proofpoint"
+  },
+  {
+    "adapter": "Workday",
+    "board": "capitalone.wd12.Capital_One",
+    "query": "Bangalore",
+    "company": "Capital One"
+  },
+  {
+    "adapter": "Workday",
+    "board": "thermofisher.wd5.ThermoFisherCareers",
+    "query": "Bangalore",
+    "company": "Thermo Fisher Scientific"
+  },
+  {
+    "adapter": "Workday",
+    "board": "synnex.wd5.tdsynnexcareers",
+    "query": "Bangalore",
+    "company": "TD Synnex"
+  },
+  {
+    "adapter": "Workday",
+    "board": "cisco.wd5.cisco_careers",
+    "query": "Bangalore",
+    "company": "Cisco"
+  },
+  {
+    "adapter": "Workday",
+    "board": "guidewire.wd5.external",
+    "query": "Bangalore",
+    "company": "Guidewire"
+  },
+  {
+    "adapter": "Workday",
+    "board": "blackrock.wd1.BlackRock_Professional",
+    "query": "Bengaluru",
+    "company": "BlackRock"
+  },
+  {
+    "adapter": "Workday",
+    "board": "db.wd3.DBWebsite",
+    "query": "Bangalore",
+    "company": "Deutsche Bank"
+  },
+  {
+    "adapter": "Workday",
+    "board": "nasdaq.wd1.Global_External_Site",
+    "query": "Bangalore",
+    "company": "Nasdaq"
+  },
+  {
+    "adapter": "Workday",
+    "board": "adobe.wd5.external_experienced",
+    "query": "Bangalore",
+    "company": "Adobe"
+  },
+  {
+    "adapter": "Workday",
+    "board": "baxter.wd1.baxter",
+    "query": "Bangalore",
+    "company": "Baxter International"
+  },
+  {
+    "adapter": "Workday",
+    "board": "dxctechnology.wd1.dxcjobs",
+    "query": "Bangalore",
+    "company": "DXC Technology"
+  },
+  {
+    "adapter": "Workday",
+    "board": "cigna.wd5.cignacareers",
+    "query": "Bangalore",
+    "company": "Cigna Group"
+  },
+  {
+    "adapter": "Workday",
+    "board": "aptiv.wd5.aptiv_careers",
+    "query": "Bangalore",
+    "company": "Aptiv"
+  },
+  {
+    "adapter": "Workday",
+    "board": "ironmountain.wd5.iron-mountain-jobs",
+    "query": "Bangalore",
+    "company": "Iron Mountain"
+  },
+  {
+    "adapter": "Workday",
+    "board": "barclays.wd3.External_Career_Site_Barclays",
+    "query": "Bangalore",
+    "company": "Barclays"
+  },
+  {
+    "adapter": "Workday",
+    "board": "miqdigital.wd3.MiQ_Careers",
+    "query": "Bangalore",
+    "company": "MiQ"
+  },
+  {
+    "adapter": "Workday",
+    "board": "astreya.wd5.life-at-astreya-opportunities",
+    "query": "Bangalore",
+    "company": "Astreya"
+  },
+  {
+    "adapter": "Workday",
+    "board": "ssctech.wd1.ssctechnologies",
+    "query": "Bangalore",
+    "company": "SS&C"
+  },
+  {
+    "adapter": "Workday",
+    "board": "danaher.wd1.danaherjobs",
+    "query": "Bangalore",
+    "company": "Danaher"
+  },
+  {
+    "adapter": "Workday",
+    "board": "redhat.wd5.jobs",
+    "query": "Bangalore",
+    "company": "Red Hat"
+  },
+  {
+    "adapter": "Workday",
+    "board": "crowdstrike.wd5.crowdstrikecareers",
+    "query": "Bangalore",
+    "company": "CrowdStrike"
+  },
+  {
+    "adapter": "Workday",
+    "board": "lseg.wd3.Careers",
+    "query": "Bangalore",
+    "company": "LSEG"
+  },
+  {
+    "adapter": "Workday",
+    "board": "jj.wd5.JJ",
+    "query": "Bangalore",
+    "company": "Johnson & Johnson"
+  },
+  {
+    "adapter": "Workday",
+    "board": "hpe.wd5.acjobsite",
+    "query": "Bangalore",
+    "company": "Hewlett Packard Enterprise"
+  },
+  {
+    "adapter": "Workday",
+    "board": "geaerospace.wd5.ge_externalsite",
+    "query": "Bengaluru",
+    "company": "GE Aerospace"
+  },
+  {
+    "adapter": "Workday",
+    "board": "cdw.wd5.careers",
+    "query": "Bangalore",
+    "company": "CDW Corporation"
+  },
+  {
+    "adapter": "Workday",
+    "board": "ringcentral.wd1.RingCentral_Careers",
+    "query": "Bangalore",
+    "company": "RingCentral"
+  },
+  {
+    "adapter": "Workday",
+    "board": "lnw.wd5.lightwonderexternalcareers",
+    "query": "Bangalore",
+    "company": "Light & Wonder"
+  },
+  {
+    "adapter": "Workday",
+    "board": "jci.wd5.JCI",
+    "query": "Bangalore",
+    "company": "Johnson Controls"
+  },
+  {
+    "adapter": "Workday",
+    "board": "kantar.wd3.kantar",
+    "query": "Bangalore",
+    "company": "Kantar"
+  },
+  {
+    "adapter": "Workday",
+    "board": "rbs.wd3.rbs",
+    "query": "Bengaluru",
+    "company": "NatWest Group"
+  },
+  {
+    "adapter": "Workday",
+    "board": "3m.wd1.Search",
+    "query": "Bangalore",
+    "company": "3M"
+  },
+  {
+    "adapter": "Workday",
+    "board": "analogdevices.wd1.External",
+    "query": "Bangalore",
+    "company": "Analog Devices"
+  },
+  {
+    "adapter": "Workday",
+    "board": "avnet.wd1.external",
+    "query": "Bangalore",
+    "company": "Avnet"
+  },
+  {
+    "adapter": "Workday",
+    "board": "ecolab.wd1.ecolab_external",
+    "query": "Bangalore",
+    "company": "Ecolab"
+  },
+  {
+    "adapter": "Workday",
+    "board": "jll.wd1.jllcareers",
+    "query": "Bangalore",
+    "company": "Jones Lang LaSalle"
+  },
+  {
+    "adapter": "Workday",
+    "board": "rockwellautomation.wd1.External_Rockwell_Automation",
+    "query": "Bangalore",
+    "company": "Rockwell Automation"
+  },
+  {
+    "adapter": "Workday",
+    "board": "brookfield.wd5.brookfield",
+    "query": "Bengaluru",
+    "company": "Brookfield"
+  },
+  {
+    "adapter": "Workday",
+    "board": "trimble.wd1.TrimbleCareers",
+    "query": "Bangalore",
+    "company": "Trimble"
+  },
+  {
+    "adapter": "Workday",
+    "board": "clearwateranalytics.wd1.Clearwater_Analytics_Careers",
+    "query": "Bengaluru",
+    "company": "Clearwater Analytics"
+  },
+  {
+    "adapter": "Workday",
+    "board": "unilever.wd3.Unilever_Experienced_Professionals",
+    "query": "Bangalore",
+    "company": "Unilever"
+  },
+  {
+    "adapter": "Workday",
+    "board": "shell.wd3.ShellCareers",
+    "query": "Bangalore",
+    "company": "Shell"
+  },
+  {
+    "adapter": "Workday",
+    "board": "hitachi.wd1.hitachi",
+    "query": "Bangalore",
+    "company": "Hitachi"
+  },
+  {
+    "adapter": "Workday",
+    "board": "zebra.wd501.Zebra_careers",
+    "query": "Bengaluru",
+    "company": "Zebra Technologies"
+  },
+  {
+    "adapter": "Workday",
+    "board": "jda.wd5.JDA_Careers",
+    "query": "Bangalore",
+    "company": "Blue Yonder"
+  },
+  {
+    "adapter": "Workday",
+    "board": "empower.wd12.empower",
+    "query": "Bangalore",
+    "company": "Empower"
+  },
+  {
+    "adapter": "Workday",
+    "board": "spgi.wd5.SPGI_Careers",
+    "query": "Bengaluru",
+    "company": "S&P Global"
+  },
+  {
+    "adapter": "Workday",
+    "board": "broadcom.wd1.external_career",
+    "query": "Bangalore",
+    "company": "Broadcom"
+  },
+  {
+    "adapter": "Workday",
+    "board": "ntrs.wd1.northerntrust",
+    "query": "Bangalore",
+    "company": "Northern Trust"
+  },
+  {
+    "adapter": "Workday",
+    "board": "paloaltonetworks.wd5.panwexternalcareers",
+    "query": "Bangalore",
+    "company": "Palo Alto Networks"
+  },
+  {
+    "adapter": "Workday",
+    "board": "illumina.wd1.illumina-careers",
+    "query": "Bangalore",
+    "company": "Illumina"
+  },
+  {
+    "adapter": "Workday",
+    "board": "visa.wd5.Visa",
+    "query": "Bangalore",
+    "company": "Visa"
+  },
+  {
+    "adapter": "Workday",
+    "board": "walmart.wd504.WalmartExternal",
+    "query": "Bangalore",
+    "company": "Walmart Global Tech"
+  },
+  {
+    "adapter": "Workday",
+    "board": "novartis.wd3.Novartis_Careers",
+    "query": "Bangalore",
+    "company": "Novartis"
+  },
+  {
+    "adapter": "Workday",
+    "board": "terex.wd1.terexcareers",
+    "query": "Bangalore",
+    "company": "Terex"
+  },
+  {
+    "adapter": "Workday",
+    "board": "rollsroyce.wd3.professional",
+    "query": "Bangalore",
+    "company": "Rolls-Royce"
+  },
+  {
+    "adapter": "Workday",
+    "board": "allegion.wd5.careers",
+    "query": "Bangalore",
+    "company": "Allegion"
+  },
+  {
+    "adapter": "Workday",
+    "board": "ebay.wd5.apply",
+    "query": "Bangalore",
+    "company": "eBay"
+  },
+  {
+    "adapter": "Workday",
+    "board": "synechron.wd1.SynechronCareers",
+    "query": "Bangalore",
+    "company": "Synechron"
+  },
+  {
+    "adapter": "Workday",
+    "board": "huron.wd1.huroncareers",
+    "query": "Bangalore",
+    "company": "Huron"
+  },
+  {
+    "adapter": "Workday",
+    "board": "agilent.wd5.Agilent_Careers",
+    "query": "Bangalore",
+    "company": "Agilent Technologies"
+  },
+  {
+    "adapter": "Workday",
+    "board": "verizon.wd12.verizon-careers",
+    "query": "Bangalore",
+    "company": "Verizon Communications"
+  },
+  {
+    "adapter": "Workday",
+    "board": "broadridge.wd5.careers",
+    "query": "Bangalore",
+    "company": "Broadridge"
+  },
+  {
+    "adapter": "Workday",
+    "board": "blackstone.wd1.bx_external_site",
+    "query": "Bangalore",
+    "company": "Blackstone"
+  },
+  {
+    "adapter": "Workday",
+    "board": "dentsuaegis.wd3.DAN_GLOBAL",
+    "query": "Bangalore",
+    "company": "Dentsu"
+  },
+  {
+    "adapter": "Workday",
+    "board": "mimecast.wd5.Mimecast-Careers",
+    "query": "Bangalore",
+    "company": "Mimecast"
+  },
+  {
+    "adapter": "Workday",
+    "board": "procore.wd12.Procore_External_Careers",
+    "query": "Bangalore",
+    "company": "Procore Technologies"
+  },
+  {
+    "adapter": "Workday",
+    "board": "maersk.wd3.maersk_careers",
+    "query": "Bangalore",
+    "company": "Maersk"
+  },
+  {
+    "adapter": "Workday",
+    "board": "bpinternational.wd3.bpCareers",
+    "query": "Bangalore",
+    "company": "BP"
+  },
+  {
+    "adapter": "Workday",
+    "board": "ffive.wd5.f5jobs",
+    "query": "Bangalore",
+    "company": "F5"
+  },
+  {
+    "adapter": "Workday",
+    "board": "gartner.wd5.EXT",
+    "query": "Bangalore",
+    "company": "Gartner"
+  },
+  {
+    "adapter": "Workday",
+    "board": "elanco.wd5.External_Career",
+    "query": "Bangalore",
+    "company": "Elanco"
+  },
+  {
+    "adapter": "Workday",
+    "board": "thales.wd3.Careers",
+    "query": "Bangalore",
+    "company": "Thales"
+  },
+  {
+    "adapter": "Workday",
+    "board": "polaris.wd5.PolarisJobs",
+    "query": "Bangalore",
+    "company": "Polaris"
+  },
+  {
+    "adapter": "Workday",
+    "board": "nvent.wd5.nVent",
+    "query": "Bangalore",
+    "company": "nVent"
+  },
+  {
+    "adapter": "Workday",
+    "board": "cohesity.wd5.Cohesity_Careers",
+    "query": "Bangalore",
+    "company": "Cohesity"
+  },
+  {
+    "adapter": "Workday",
+    "board": "resmed.wd3.ResMed_External_Careers",
+    "query": "Bangalore",
+    "company": "Resmed"
+  },
+  {
+    "adapter": "Workday",
+    "board": "zeissgroup.wd3.External",
+    "query": "Bangalore",
+    "company": "Zeiss"
+  },
+  {
+    "adapter": "Workday",
+    "board": "astrazeneca.wd3.Careers",
+    "query": "Bangalore",
+    "company": "AstraZeneca"
+  },
+  {
+    "adapter": "Workday",
+    "board": "equifax.wd5.UR_External",
+    "query": "Bangalore",
+    "company": "Equifax"
+  },
+  {
+    "adapter": "Workday",
+    "board": "pwc.wd3.Global_Experienced_Careers",
+    "query": "Bangalore",
+    "company": "PwC"
+  },
+  {
+    "adapter": "Workday",
+    "board": "target.wd5.targetcareers",
+    "query": "Bangalore",
+    "company": "Target"
+  },
+  {
+    "adapter": "Workday",
+    "board": "abb.wd3.external_career_page",
+    "query": "Bangalore",
+    "company": "ABB"
+  },
+  {
+    "adapter": "Workday",
+    "board": "lowes.wd5.LWS_External_CS",
+    "query": "Bangalore",
+    "company": "Lowe's"
+  },
+  {
+    "adapter": "Workday",
+    "board": "arrow.wd1.ac",
+    "query": "Bangalore",
+    "company": "Arrow Electronics"
+  },
+  {
+    "adapter": "Workday",
+    "board": "monolithicpower.wd12.MPS_Careers",
+    "query": "Bangalore",
+    "company": "Monolithic Power Systems"
+  },
+  {
+    "adapter": "Workday",
+    "board": "medtronic.wd1.MedtronicCareers",
+    "query": "Bangalore",
+    "company": "Medtronic"
+  },
+  {
+    "adapter": "Workday",
+    "board": "flexerasoftware.wd1.FlexeraSoftware",
+    "query": "Bangalore",
+    "company": "Flexera"
+  },
+  {
+    "adapter": "Workday",
+    "board": "rsm.wd1.RSMCareers",
+    "query": "Bengaluru",
+    "company": "RSM"
+  },
+  {
+    "adapter": "Workday",
+    "board": "gsk.wd5.GSKCareers",
+    "query": "Bengaluru",
+    "company": "GSK"
+  },
+  {
+    "adapter": "Workday",
+    "board": "itron.wd5.Itron",
+    "query": "Bangalore",
+    "company": "Itron"
+  },
+  {
+    "adapter": "Workday",
+    "board": "mitel.wd3.mitelcareers",
+    "query": "Bangalore",
+    "company": "Mitel Networks"
+  },
+  {
+    "adapter": "Workday",
+    "board": "blackline.wd108.BlackLineCareers",
+    "query": "Bengaluru",
+    "company": "BlackLine"
+  },
+  {
+    "adapter": "Workday",
+    "board": "unitytech.wd1.Unity",
+    "query": "Bengaluru",
+    "company": "Unity"
+  },
+  {
+    "adapter": "Workday",
+    "board": "fico.wd1.external",
+    "query": "Bangalore",
+    "company": "FICO"
+  },
+  {
+    "adapter": "Workday",
+    "board": "genesys.wd1.Genesys",
+    "query": "Bangalore",
+    "company": "Genesys"
+  },
+  {
+    "adapter": "Workday",
+    "board": "dover.wd103.Dover",
+    "query": "Bangalore",
+    "company": "Dover"
+  },
+  {
+    "adapter": "Workday",
+    "board": "paypal.wd1.jobs",
+    "query": "Bangalore",
+    "company": "PayPal"
+  },
+  {
+    "adapter": "Workday",
+    "board": "finastra.wd3.FINC",
+    "query": "Bengaluru",
+    "company": "Finastra"
+  },
+  {
+    "adapter": "Workday",
+    "board": "accenture.wd103.AvanadeCareers",
+    "query": "Bangalore",
+    "company": "Avanade"
+  },
+  {
+    "adapter": "Workday",
+    "board": "lilly.wd115.LLY",
+    "query": "Bangalore",
+    "company": "Eli Lilly"
+  },
+  {
+    "adapter": "Workday",
+    "board": "sifive.wd1.sifivecareers",
+    "query": "Bangalore",
+    "company": "SiFive"
+  },
+  {
+    "adapter": "Workday",
+    "board": "borgwarner.wd5.BorgWarner_Careers",
+    "query": "Bengaluru",
+    "company": "BorgWarner"
+  },
+  {
+    "adapter": "Workday",
+    "board": "jadeglobal.wd5.jade_careers",
+    "query": "Bengaluru",
+    "company": "Jade Global"
+  },
+  {
+    "adapter": "Workday",
+    "board": "heinz.wd1.KraftHeinz_Careers",
+    "query": "Bangalore",
+    "company": "Kraft Heinz"
+  },
+  {
+    "adapter": "Workday",
+    "board": "sprinklr.wd1.careers",
+    "query": "Bangalore",
+    "company": "Sprinklr"
+  },
+  {
+    "adapter": "Workday",
+    "board": "alteryx.wd108.AlteryxCareers",
+    "query": "Bangalore",
+    "company": "Alteryx"
+  },
+  {
+    "adapter": "Workday",
+    "board": "trellix.wd1.EnterpriseCareers",
+    "query": "Bangalore",
+    "company": "Trellix"
+  },
+  {
+    "adapter": "Workday",
+    "board": "alcon.wd5.careers_alcon",
+    "query": "Bangalore",
+    "company": "Alcon"
+  },
+  {
+    "adapter": "Workday",
+    "board": "goto.wd5.GoToCareers",
+    "query": "Bangalore",
+    "company": "GoTo"
+  },
+  {
+    "adapter": "Workday",
+    "board": "gsknch.wd3.GSKCareers",
+    "query": "Bangalore",
+    "company": "Haleon"
+  },
+  {
+    "adapter": "Workday",
+    "board": "cognex.wd1.External_Career_Site",
+    "query": "Bangalore",
+    "company": "Cognex"
+  },
+  {
+    "adapter": "Workday",
+    "board": "bloomenergy.wd1.bloomenergycareers",
+    "query": "Bangalore",
+    "company": "Bloom Energy"
+  },
+  {
+    "adapter": "Workday",
+    "board": "postman.wd108.careers",
+    "query": "Bangalore",
+    "company": "Postman"
+  },
+  {
+    "adapter": "Workday",
+    "board": "equinix.wd1.External",
+    "query": "Bangalore",
+    "company": "Equinix"
+  },
+  {
+    "adapter": "Workday",
+    "board": "takeda.wd502.external",
+    "query": "Bengaluru",
+    "company": "Takeda"
+  },
+  {
+    "adapter": "Workday",
+    "board": "intel.wd1.External",
+    "query": "Bangalore",
+    "company": "Intel"
+  },
+  {
+    "adapter": "Amazon",
+    "company": "Amazon",
+    "board": "amazon"
+  },
+  {
+    "company": "Visa",
+    "board": "visa.wd5.Visa_Early_Careers",
+    "query": "Bengaluru",
+    "track": " · Early careers",
+    "adapter": "Workday"
+  },
+  {
+    "company": "PwC",
+    "board": "pwc.wd3.Global_Campus_Careers",
+    "query": "Bangalore",
+    "track": " · Early careers",
+    "adapter": "Workday"
+  },
+  {
+    "company": "MUFG",
+    "board": "mufgub.wd3.mufg-earlycareers",
+    "query": "Bangalore",
+    "track": " · Early careers",
+    "adapter": "Workday"
+  }
+]
