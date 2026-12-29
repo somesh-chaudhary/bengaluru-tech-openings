@@ -1,6 +1,7 @@
 name: Bengaluru job discovery
 on:
   schedule:
+    - cron: '37 1 * * *' # Primary 07:07 IST
     - cron: '53 2 * * *' # Daily at 08:23 IST including Sunday. Leave time for queues and checks.
   workflow_dispatch:
   push:
@@ -24,13 +25,21 @@ jobs:
         with:
           ref: main
           persist-credentials: false
+      - name: Check daily checkpoint
+        id: checkpoint
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ] && python3 -c 'import json,collect as c; j=json.load(open("jobs.json")); assert j["success"][:10]==str(c.dt.datetime.now(c.IST).date()) and j["connected"]>=300'; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "Report already published today" >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Test collector
         run: python3 -m unittest -q
       - name: Collect public vacancies and check destinations
         id: collect
-        continue-on-error: true
+        if: steps.checkpoint.outputs.skip != 'true'
         run: python3 -u collect.py
       - name: Publish only public data
+        if: steps.collect.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

@@ -10,6 +10,16 @@ from pathlib import Path
 import re
 import sys
 import time
+import threading
+from collections import Counter
+meter = Counter()
+lock = threading.Lock()
+deep = dt.datetime.now(dt.timezone(dt.timedelta(hours=5,minutes=30))).weekday() == 6
+
+def tick(label):
+    with lock:
+        meter[label] += 1
+
 
 if __package__:
     from . import verification as links
@@ -48,8 +58,10 @@ def get(url, payload=None):
         try:
             # Workday tenants share infrastructure and rate limits.
             if host.endswith(".myworkdayjobs.com"):
-                links.pace("workday-cxs", 0.85)
-            links.pace(host, 0.24)
+                links.pace("workday-cxs", 1.8)
+            links.pace(host, 0.45)
+            tick("requests")
+            if n: tick("retries")
             with request.urlopen(
                 request.Request(
                     url,
@@ -285,10 +297,11 @@ def amazon(src):
         "&base_query=graduate",
         "&base_query=Software+Development+Engineer+I",
         "",
-        "&offset=100",
-        "&offset=200",
+        *("&offset="+str(i) for i in range(100, 4000 if deep else 800,100)),
     ):
         data = get(base + suffix)
+        if suffix.startswith("&offset=") and not data["jobs"]:
+            break
         for o in data["jobs"]:
             if o["id_icims"] in seen:
                 continue
@@ -325,7 +338,7 @@ def smart(src):
     base = "https://api.smartrecruiters.com/v1/companies/" + src["board"] + "/postings"
     pool = {}
     for city in ("Bengaluru", "Bangalore"):
-        for offset in (0, 100, 200):
+        for offset in range(0, 5000 if deep else 1500, 100):
             p = get(
                 base
                 + "?limit=100&city="
@@ -378,7 +391,8 @@ def workday(src):
     base = host + "/wday/cxs/" + tenant + "/" + site
     pool = {}
     for query in (src["query"],):
-        for offset in range(0, 40, 20):
+        limit = 240 if deep else 60
+        for offset in range(0, limit, 20):
             data = get(
                 base + "/jobs",
                 dict(appliedFacets={}, limit=20, offset=offset, searchText=query),
@@ -388,8 +402,9 @@ def workday(src):
                     pool[o["externalPath"]] = o
             if not data["jobPostings"] or offset + 20 >= data["total"]:
                 break
-        if data["total"] > 40:
-            for term in ("Intern", "Graduate"):
+        if data["total"] > limit:
+            tick("boundedBoards")
+            for term in ("Intern", "Graduate", "Associate"):
                 results = get(
                     base + "/jobs",
                     dict(appliedFacets={}, limit=20, offset=0, searchText=term),
@@ -483,7 +498,8 @@ def scan(src):
         # Bound per-employer fanout. Always inspect early-career titles first.
         matches.sort(key=lambda r: r["posted"], reverse=True)
         matches.sort(key=lambda r: rank(r["title"]))
-        sample = matches[:22]
+        depth = max(45 if deep else 24, sum(rank(r["title"]) == 0 for r in matches))
+        sample = matches[:min(depth, 90)]
         if len(sample) < len(matches):
             health["detail"] = "Ranked sample of " + str(len(matches)) + " titles"
         health.update(read=len(rows), count=len(sample))
@@ -565,7 +581,7 @@ def merge(previous, index, batches, stamp):
     duplicates = 0
     for h, items in batches:
         for j in sorted(items, key=lambda row: not row.get("verified")):
-            signature = (norm(j["company"]), norm(j["title"]), norm(j["description"]))
+            signature = (norm(j["company"]), norm(j["title"]), norm(j["description"]), norm(j["req"]) or (j["source"], j["jid"]))
             if len(signature[2]) > 100 and signature in identical:
                 duplicates += 1
                 continue
@@ -661,18 +677,27 @@ def inspect(r):
 
 
 def main():
+    started = dt.datetime.now(IST)
     links.blocked.clear()
+    meter.clear()
     config = load(ROOT / "sources.json", [])
     target = ROOT / "jobs.json"
     ledger = ROOT / "identities.json"
     index = load(ledger, {})
+    previous = load(target, {})
+    # Interleave shared providers. Workday tenants share a pacing budget.
+    for i, src in enumerate(config):
+        src["order"] = i
+    config.sort(key=lambda x: (x["adapter"] == "Workday", x["order"] % 17, x["order"]))
     # Start independent destination checks as soon as each board returns.
     # All workers share per-host pacing and stop on rate-limit responses.
     with (concurrent.futures.ThreadPoolExecutor(max_workers=6) as readers,
           concurrent.futures.ThreadPoolExecutor(max_workers=6) as checks):
+        pending = [readers.submit(scan, src) for src in config]
         futures = [
             (h, [checks.submit(inspect, r) for r in items])
-            for h, items in readers.map(scan, config)
+            for done in concurrent.futures.as_completed(pending)
+            for h, items in [done.result()]
         ]
         batches = []
         for h, fs in futures:
@@ -686,7 +711,35 @@ def main():
             h["count"] = len(items)
             batches.append((h, items))
     stamp = dt.datetime.now(IST).isoformat(timespec="seconds")
-    data = merge(load(target, {}), index, batches, stamp)
+    data = merge(previous, index, batches, stamp)
+    # Re-check previously discovered roles for failed boards, with today's
+    # independent destination evidence required. Do not recycle old verification.
+    failed = {h["name"].split(" · ")[0] for h, _ in batches if h["status"] == "Failed"}
+    stale = [r for r in data["rows"] if r["company"] in failed and r["state"] == "Unavailable" and
+             (started.date()-dt.date.fromisoformat(r.get("boardLast",r["last"]))).days <= 3]
+    recovered = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        for row in pool.map(links.verify, sorted(stale,key=lambda r:rank(r["title"]))[:60]):
+            if row["verified"]:
+                row.update(state="Active",boardLast=row.get("boardLast",row["last"]),last=stamp[:10])
+                recovered += 1
+            elif row["verification"] == "Expired":
+                row.update(state="Expired")
+    end = dt.datetime.now(IST)
+    data.update(success=end.isoformat(timespec="seconds"), attempt=end.isoformat(timespec="seconds"),
+        audit=dict(start=started.isoformat(timespec="seconds"),seconds=round((end-started).total_seconds()),
+          configured=len(set(s["company"] for s in config)), attempted=len(set(s["company"] for s in config if s.get("enabled",True))),
+          sources=len(batches), failed=sum(h["status"]=="Failed" for h,_ in batches),
+          requests=meter["requests"], retries=meter["retries"], bounded=meter["boundedBoards"],
+          recovered=recovered, fallback=len(failed & {h["name"].split(" · ")[0] for h,_ in batches if h["status"]=="OK"}),
+          expired=sum(r["state"]=="Expired" and r["last"]==stamp[:10] for r in data["rows"]),
+          mode="Extended Sunday" if deep else "Daily"))
+    print(json.dumps(data["audit"]))
+    if (data["connected"] < max(1,previous.get("connected",0)*0.55)
+        or not data["unique"] or not any(j["state"]=="Active" and j["verified"] for j in data["rows"])
+        or len(data["health"])!=len(config)):
+        print("Coverage guard: retain last published checkpoint")
+        return 1
     write(ledger, index)
     write(target, data)
     print(
@@ -699,7 +752,7 @@ def main():
         "Last success:",
         data["success"],
     )
-    return 0 if data["success"] == stamp else 1
+    return 0
 
 
 if __name__ == "__main__":
