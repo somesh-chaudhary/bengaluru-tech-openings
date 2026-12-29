@@ -34,7 +34,7 @@ CITY = re.compile(
     re.I,
 )
 TECH = re.compile(
-    r"engineer|software|developer|graduate|trainee|apprentice|intern(?:ship)?\b|associate.{0,15}(?:analyst|consultant)|firmware|systems analyst|computer vision|security analyst|cyber.security|validation|data scien|deep learning|product analyst|hardware verification|\b(?:sde|sdet|qa|ai|ml|genai|bi|it|sap|etl|cloud|devops|java|python|frontend|backend|programmer|technology|technical|embedded|data|graduate trainee|computer science)\b|business analy|full.?stack|machine learning|network|automati|robotics|cybersecurity|test(er|ing)|research intern",
+    r"engineer|software|developer|programmer|technology analyst|campus hire|graduate|trainee|apprentice|intern(?:ship)?\b|associate.{0,15}(?:analyst|consultant)|firmware|systems analyst|computer vision|security analyst|cyber.security|validation|data scien|deep learning|product analyst|hardware verification|\b(?:sde|sdet|qa|ai|ml|genai|bi|it|sap|etl|cloud|devops|java|python|frontend|backend|programmer|technology|technical|embedded|data|graduate trainee|computer science)\b|business analy|full.?stack|machine learning|network|automati|robotics|cybersecurity|test(er|ing)|research intern",
     re.I,
 )
 EXCLUDE = re.compile(
@@ -58,7 +58,7 @@ def get(url, payload=None):
         try:
             # Workday tenants share infrastructure and rate limits.
             if host.endswith(".myworkdayjobs.com"):
-                links.pace("workday-cxs", 1.8)
+                links.pace("workday-cxs", 2.4)
             links.pace(host, 0.45)
             tick("requests")
             if n: tick("retries")
@@ -86,7 +86,7 @@ def get(url, payload=None):
             if wait and (not wait.isdigit() or int(wait) > 45):
                 raise
             time.sleep(max(2 ** (n + 1), int(wait or 0)))
-        except (error.URLError, TimeoutError):
+        except (error.URLError, TimeoutError, ConnectionError, json.JSONDecodeError):
             if n == 2:
                 raise
             time.sleep(2 ** (n + 1))
@@ -128,7 +128,7 @@ def suitable(title, loc):
 
 
 EARLY = re.compile(
-    r"\b(?:2027|new.grad\w*|graduate|fresher\w*|entry.level|associate|intern(?:ship)?|apprentice|trainee|early.career|junior|engineer (?:i|1)|sde.?1|university|campus|0\s*[-–]\s*1)\b",
+    r"\b(?:2027|new.grad\w*|graduate|university hire|early talent|apprenticeship|fresher\w*|entry.level|associate|intern(?:ship)?|apprentice|trainee|early.career|junior|engineer (?:i|1)|sde.?(?:1|i)|university|campus|0\s*[-–]\s*1)\b",
     re.I,
 )
 
@@ -186,7 +186,7 @@ def greenhouse(src):
             src,
             o["id"],
             o["title"],
-            o["location"]["name"],
+            ", ".join(dict.fromkeys([o["location"]["name"] or ""] + [a["name"] for a in (o.get("locations") or []) if isinstance(a,dict) and a.get("name")])),
             o["absolute_url"],
             o.get("content"),
             o.get("first_published"),
@@ -295,9 +295,12 @@ def amazon(src):
     for suffix in (
         "&base_query=intern",
         "&base_query=graduate",
+        "&base_query=2027",
+        "&base_query=apprentice",
+        "&base_query=university",
         "&base_query=Software+Development+Engineer+I",
         "",
-        *("&offset="+str(i) for i in range(100, 4000 if deep else 800,100)),
+        *("&offset="+str(i) for i in range(100, 4000 if deep else 1300,100)),
     ):
         data = get(base + suffix)
         if suffix.startswith("&offset=") and not data["jobs"]:
@@ -338,7 +341,7 @@ def smart(src):
     base = "https://api.smartrecruiters.com/v1/companies/" + src["board"] + "/postings"
     pool = {}
     for city in ("Bengaluru", "Bangalore"):
-        for offset in range(0, 5000 if deep else 1500, 100):
+        for offset in range(0, 6000 if deep else 2000, 100):
             p = get(
                 base
                 + "?limit=100&city="
@@ -390,31 +393,36 @@ def workday(src):
     host = "https://" + tenant + "." + cluster + ".myworkdayjobs.com"
     base = host + "/wday/cxs/" + tenant + "/" + site
     pool = {}
-    for query in (src["query"],):
-        limit = 240 if deep else 60
-        cursor = 20 if deep else src.get("cursor",20)
-        for offset in [0,*range(cursor,cursor+limit-20,20)]:
-            data = get(
-                base + "/jobs",
-                dict(appliedFacets={}, limit=20, offset=offset, searchText=query),
-            )
-            for o in data["jobPostings"]:
-                if o.get("externalPath"):
-                    pool[o["externalPath"]] = o
-            src["cursor"] = max(20, offset+20)
-            if not data["jobPostings"] or offset + 20 >= data["total"]:
-                src["cursor"] = 20
-                break
-        if data["total"] > limit:
-            tick("boundedBoards")
-            for term in ("Intern", "Graduate", "Associate"):
-                results = get(
+    try:
+        for query in (src["query"],):
+            limit = 260 if deep else 80
+            cursor = 20 if deep else src.get("cursor",20)
+            for offset in [0,*range(cursor,cursor+limit-20,20)]:
+                data = get(
                     base + "/jobs",
-                    dict(appliedFacets={}, limit=20, offset=0, searchText=term),
+                    dict(appliedFacets={}, limit=20, offset=offset, searchText=query),
                 )
-                for o in results["jobPostings"]:
+                for o in data["jobPostings"]:
                     if o.get("externalPath"):
                         pool[o["externalPath"]] = o
+                src["cursor"] = max(20, offset+20)
+                if not data["jobPostings"] or offset + 20 >= data["total"]:
+                    src["cursor"] = 20
+                    break
+            if data["total"] > limit:
+                tick("boundedBoards")
+                for term in ("Intern", "Graduate", "Associate", "Engineer I", "2027"):
+                    results = get(
+                        base + "/jobs",
+                        dict(appliedFacets={}, limit=20, offset=0, searchText=term),
+                    )
+                    for o in results["jobPostings"]:
+                        if o.get("externalPath"):
+                            pool[o["externalPath"]] = o
+    except (error.URLError, TimeoutError, ConnectionError, ValueError, KeyError):
+        if not pool:
+            raise
+        src["partial"] = True
     for path, o in pool.items():
         if not path.startswith("/job/") or ".." in path:
             yield None
@@ -501,10 +509,12 @@ def scan(src):
         # Bound per-employer fanout. Always inspect early-career titles first.
         matches.sort(key=lambda r: r["posted"], reverse=True)
         matches.sort(key=lambda r: rank(r["title"]))
-        depth = max(45 if deep else 24, sum(rank(r["title"]) == 0 for r in matches))
-        sample = matches[:min(depth, 90)]
+        depth = max(65 if deep else 40, sum(rank(r["title"]) == 0 for r in matches))
+        sample = matches[:min(depth, 110)]
         if len(sample) < len(matches):
             health["detail"] = "Ranked sample of " + str(len(matches)) + " titles"
+        if src.get("partial"):
+            health["detail"] += " Partial pagination"
         health.update(read=len(rows), count=len(sample))
         if not rows:
             health.update(
@@ -706,6 +716,52 @@ def community():
     return dict(thread=str(hit["objectID"]), scanned=len(thread["children"]),posts=posts)
 
 
+def label(src):
+    return src["company"]+" · "+src["adapter"]+src.get("track","")
+
+
+def targets(previous, config):
+    # Use public evidence only. Avoid hosts which reported rate limits or blocks.
+    health = {h["name"]:h for h in previous.get("health",[])}
+    recent = {j["company"] for j in previous.get("rows",[]) if j["state"]=="Active" and EARLY.search(j["title"])}
+    def priority(s):
+        h=health.get(label(s),{})
+        detail=h.get("detail","").lower()
+        if not s.get("enabled",True) or re.search("429|rate limit|403|forbidden",detail):
+            return 9
+        if h.get("status")=="Failed" or "partial" in detail or "ranked sample" in detail:
+            return 0
+        if s["adapter"]=="Workday" and s.get("board") in previous.get("cursors",{}) and previous["cursors"][s["board"]]>20:
+            return 1
+        if s["company"] in recent and s["adapter"] in ("Lever","Greenhouse","Ashby","Workable"):
+            return 2
+        return 9
+    return sorted([s for s in config if priority(s)<9], key=priority)[:32]
+
+
+def checkpoint(report, config, now, scheduled):
+    if not scheduled:
+        return "full"
+    try:
+        age=(now-dt.datetime.fromisoformat(report["success"])).total_seconds()/60
+        complete=(report["success"]==report["attempt"] and report.get("runId","").isdigit()
+            and report["success"][:10]==str(now.date()) and 0<=age<240
+            and report.get("audit",{}).get("version")==2
+            and {h["name"] for h in report["health"]}=={label(s) for s in config}
+            and report["connected"]>=len(config)*0.55 and report["unique"]>0)
+        if not complete:
+            return "full"
+        if report["audit"].get("parentRun"):
+            return "skip"
+        # A supply proxy only. No private application history or applicant data.
+        early={j["company"] for j in report["rows"] if j["state"]=="Active" and j["verified"]
+            and j["last"]==str(now.date()) and EARLY.search(j["title"]) and j["first"]==j["last"]}
+        partial=any(h["status"]=="Failed" or h["detail"] for h in report["health"])
+        return "targeted" if (len(early)<20 or partial) and targets(report,config) else "skip"
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return "full"
+
+
 def main():
     started = dt.datetime.now(IST)
     links.blocked.clear()
@@ -720,11 +776,16 @@ def main():
         src["order"] = i
         src["cursor"] = previous.get("cursors",{}).get(src["board"],20)
     config.sort(key=lambda x: (x["adapter"] == "Workday", x["order"] % 17, x["order"]))
+    targeted=os.getenv("SCAN_MODE")=="targeted"
+    plan=targets(previous,config) if targeted else config
+    if not plan:
+        return 1
+    print("Mode", "targeted" if targeted else "full", "boards",len(plan))
     # Start independent destination checks as soon as each board returns.
     # All workers share per-host pacing and stop on rate-limit responses.
     with (concurrent.futures.ThreadPoolExecutor(max_workers=6) as readers,
           concurrent.futures.ThreadPoolExecutor(max_workers=6) as checks):
-        pending = [readers.submit(scan, src) for src in config]
+        pending = [readers.submit(scan, src) for src in plan]
         futures = [
             (h, [checks.submit(inspect, r) for r in items])
             for done in concurrent.futures.as_completed(pending)
@@ -742,11 +803,28 @@ def main():
             h["count"] = len(items)
             batches.append((h, items))
     stamp = dt.datetime.now(IST).isoformat(timespec="seconds")
+    retained=[]
+    if targeted:
+        if previous["success"][:10]!=stamp[:10]:
+            return 1
+        old={h["name"]:h for h in previous["health"]}
+        updated={h["name"] for h,_ in batches if h["status"]=="OK"}
+        # Keep earlier same-day checks on transient failures, including their timestamps.
+        if not updated:
+            print("No successful refresh, keeping published report")
+            return 1
+        batches=[(h,items) for h,items in batches if h["name"] in updated]
+        batches.extend((h,[]) for name,h in old.items() if name not in updated)
+        boards={(s["company"],s["adapter"],s["board"]) for s in plan if label(s) in updated}
+        retained=[j.copy() for j in previous["rows"] if (j["company"],j["source"],j["board"]) not in boards]
     data = merge(previous, index, batches, stamp)
+    if targeted:
+        kept={j["id"]:j for j in retained}
+        data["rows"]=[kept.get(j["id"],j) if j["state"]=="Unavailable" else j for j in data["rows"]]
     # Re-check previously discovered roles for failed boards, with today's
     # independent destination evidence required. Do not recycle old verification.
     failed = {h["name"].split(" · ")[0] for h, _ in batches if h["status"] == "Failed"}
-    stale = [r for r in data["rows"] if r["company"] in failed and r["state"] == "Unavailable" and
+    stale = [] if targeted else [r for r in data["rows"] if r["company"] in failed and r["state"] == "Unavailable" and
              (started.date()-dt.date.fromisoformat(r.get("boardLast",r["last"]))).days <= 3]
     recovered = 0
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
@@ -757,19 +835,20 @@ def main():
             elif row["verification"] == "Expired":
                 row.update(state="Expired")
     try:
-        data["community"] = community()
+        data["community"] = previous.get("community") if targeted and previous.get("community") else community()
     except Exception as exc:
         print("Community unavailable", type(exc).__name__)
     data["unique"] = sum(j["last"]==stamp[:10] and j["state"]!="Unavailable" for j in data["rows"])
     end = dt.datetime.now(IST)
     data.update(success=end.isoformat(timespec="seconds"), attempt=end.isoformat(timespec="seconds"),
-        audit=dict(start=started.isoformat(timespec="seconds"),seconds=round((end-started).total_seconds()),
-          configured=len(set(s["company"] for s in config)), attempted=len(set(s["company"] for s in config if s.get("enabled",True))),
+        audit=dict(version=2,parentRun=previous["runId"] if targeted else "",boardsAttempted=len(plan),
+          refreshed=len(updated) if targeted else len([h for h,_ in batches if h["status"]=="OK"]),start=started.isoformat(timespec="seconds"),seconds=round((end-started).total_seconds()),
+          configured=len(set(s["company"] for s in config)), attempted=len(set(s["company"] for s in plan if s.get("enabled",True))),
           sources=len(batches), failed=sum(h["status"]=="Failed" for h,_ in batches),
           requests=meter["requests"], retries=meter["retries"], bounded=meter["boundedBoards"],
           recovered=recovered, fallback=len(failed & {h["name"].split(" · ")[0] for h,_ in batches if h["status"]=="OK"}),
           expired=sum(r["state"]=="Expired" and r["last"]==stamp[:10] for r in data["rows"]),
-          mode="Extended Sunday" if deep else "Daily"))
+          mode="Targeted refresh" if targeted else "Extended Sunday" if deep else "Daily"))
     print(json.dumps(data["audit"]))
     if (stamp[:10]!=end.date().isoformat() or data["connected"] < max(1,previous.get("connected",0)*0.55)
         or not data["unique"] or not any(j["state"]=="Active" and j["verified"] for j in data["rows"])

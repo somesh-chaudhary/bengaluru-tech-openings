@@ -102,10 +102,10 @@ class Pipeline(unittest.TestCase):
         )
         self.assertEqual(retry["rows"][0]["first"], "2027-01-03")
         workflow = (c.ROOT / ".github/workflows/discover.yml").read_text()
-        self.assertIn("cron: '53 2 * * *'", workflow)
+        self.assertIn("cron: '13 2 * * *'", workflow)
         for weekday in range(7):
-            utc = dt.datetime(2027, 1, 3 + weekday, 2, 53, tzinfo=dt.timezone.utc)
-            self.assertEqual(utc.astimezone(c.IST).strftime("%H:%M"), "08:23")
+            utc = dt.datetime(2027, 1, 3 + weekday, 2, 13, tzinfo=dt.timezone.utc)
+            self.assertEqual(utc.astimezone(c.IST).strftime("%H:%M"), "07:43")
 
     def test_no_sensitive_files(self):
         for name in (
@@ -175,10 +175,24 @@ class Reliability(unittest.TestCase):
         with patch.object(c,"deep",False),patch.object(c,"get",return_value={"jobPostings":[{}],"total":1000}) as get:
             list(c.workday(src))
             self.assertEqual([call.args[1]["offset"] for call in get.call_args_list[:3]],[0,80,100])
-            self.assertEqual(src["cursor"],120)
+            self.assertEqual(src["cursor"],140)
     def test_community(self):
         post=dict(id=42,text="Company | Backend Developer | Bengaluru<p>Apply to jobs@example.org",created_at="2027-01-01")
         with patch.object(c,"get",side_effect=[dict(hits=[dict(author="whoishiring",title="Ask HN: Who is hiring?",objectID=1)]),dict(author="whoishiring",children=[post])]):
             res=c.community()
             self.assertEqual(len(res["posts"]),1)
             self.assertNotIn("@",res["posts"][0]["summary"])
+
+class Scheduled(unittest.TestCase):
+    def test_partial(self):
+        now=dt.datetime.now(c.IST)
+        s=dict(company="Test",board="t",adapter="Lever")
+        r=dict(success=now.isoformat(),attempt=now.isoformat(),runId="12",audit=dict(version=2),connected=1,unique=1,
+               health=[dict(name=c.label(s),status="OK",detail="")],rows=[dict(company="Test",state="Active",title="Intern",verified=True,last=str(now.date()),first=str(now.date()))])
+        self.assertEqual(c.checkpoint(r,[s],now,True),"targeted")
+        r["audit"]["parentRun"]="11"
+        self.assertEqual(c.checkpoint(r,[s],now,True),"skip")
+        self.assertEqual(c.checkpoint(r,[s],now,False),"full")
+        self.assertEqual(c.checkpoint(r,[s],now+dt.timedelta(hours=5),True),"full")
+        r["health"]=[]
+        self.assertEqual(c.checkpoint(r,[s],now,True),"full")

@@ -1,8 +1,8 @@
 name: Bengaluru job discovery
 on:
   schedule:
-    - cron: '37 1 * * *' # Primary 07:07 IST
-    - cron: '53 2 * * *' # Daily at 08:23 IST including Sunday. Leave time for queues and checks.
+    - cron: '47 0 * * *' # Primary 06:17 IST
+    - cron: '13 2 * * *' # Daily at 07:43 IST including Sunday. Leave time for queues and checks.
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,15 +28,17 @@ jobs:
       - name: Check daily checkpoint
         id: checkpoint
         run: |
-          if [ "$GITHUB_EVENT_NAME" = schedule ] && python3 -c 'import json,collect as c; j=json.load(open("jobs.json")); assert j["success"][:10]==str(c.dt.datetime.now(c.IST).date()) and j["connected"]>=300'; then
-            echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "Report already published today" >> "$GITHUB_STEP_SUMMARY"
-          fi
+          # Read the actual published feed on main, never a cached build artifact.
+          mode=$(python3 -c 'import os,collect as c; print(c.checkpoint(c.load(c.ROOT/"jobs.json",{}),c.load(c.ROOT/"sources.json",[]),c.dt.datetime.now(c.IST),os.environ["GITHUB_EVENT_NAME"]=="schedule"))')
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "Event $GITHUB_EVENT_NAME · checkpoint $mode" >> "$GITHUB_STEP_SUMMARY"
       - name: Test collector
         run: python3 -m unittest -q
       - name: Collect public vacancies and check destinations
         id: collect
-        if: steps.checkpoint.outputs.skip != 'true'
+        if: steps.checkpoint.outputs.mode != 'skip'
+        env:
+          SCAN_MODE: ${{ steps.checkpoint.outputs.mode }}
         run: python3 -u collect.py
       - name: Publish only public data
         if: steps.collect.outcome == 'success'
@@ -52,6 +54,8 @@ jobs:
             git commit -m "Refresh public vacancy feed"
             git -c credential.helper='!gh auth git-credential' push origin HEAD:main
           fi
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$(git rev-parse HEAD)"
+          echo "Published $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
       - name: Signal a failed scan after preserving the previous report
         if: steps.collect.outcome == 'failure'
         run: exit 1
