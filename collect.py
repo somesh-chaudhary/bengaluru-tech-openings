@@ -392,7 +392,8 @@ def workday(src):
     pool = {}
     for query in (src["query"],):
         limit = 240 if deep else 60
-        for offset in range(0, limit, 20):
+        cursor = 20 if deep else src.get("cursor",20)
+        for offset in [0,*range(cursor,cursor+limit-20,20)]:
             data = get(
                 base + "/jobs",
                 dict(appliedFacets={}, limit=20, offset=offset, searchText=query),
@@ -400,7 +401,9 @@ def workday(src):
             for o in data["jobPostings"]:
                 if o.get("externalPath"):
                     pool[o["externalPath"]] = o
+            src["cursor"] = max(20, offset+20)
             if not data["jobPostings"] or offset + 20 >= data["total"]:
+                src["cursor"] = 20
                 break
         if data["total"] > limit:
             tick("boundedBoards")
@@ -676,6 +679,33 @@ def inspect(r):
         return None
 
 
+def community():
+    """Index the latest monthly public hiring thread separately from ATS roles."""
+    base = "https://hn.algolia.com/api/v1/"
+    data = get(base+"search_by_date?tags=story,author_whoishiring&hitsPerPage=12")
+    hit = next(o for o in data["hits"] if o.get("author")=="whoishiring" and
+               o.get("title", "").startswith("Ask HN: Who is hiring?") and str(o["objectID"]).isdigit())
+    thread = get(base+"items/"+str(hit["objectID"]))
+    if thread.get("author")!="whoishiring":
+        raise ValueError("Wrong author")
+    posts = []
+    for comment in thread["children"]:
+        raw = comment.get("text") or ""
+        content = text(raw.replace("<p>", "\n"))
+        if not content or not CITY.search(content) or not TECH.search(content):
+            continue
+        fields = [v.strip() for v in content.splitlines()[0].split("|")]
+        if len(fields)<2 or not str(comment["id"]).isdigit():
+            continue
+        # No contact directory or external target URLs. Keep the source as evidence.
+        content = re.sub(r"https?://\S+", "[see source]", content)
+        if not all(1<=len(v)<115 and "@" not in v and "http" not in v for v in fields[:2]):
+            continue
+        posts.append(dict(company=fields[0],title=fields[1],summary=content[:4000],
+            post=str(comment["id"]),date=comment["created_at"][:10]))
+    return dict(thread=str(hit["objectID"]), scanned=len(thread["children"]),posts=posts)
+
+
 def main():
     started = dt.datetime.now(IST)
     links.blocked.clear()
@@ -688,6 +718,7 @@ def main():
     # Interleave shared providers. Workday tenants share a pacing budget.
     for i, src in enumerate(config):
         src["order"] = i
+        src["cursor"] = previous.get("cursors",{}).get(src["board"],20)
     config.sort(key=lambda x: (x["adapter"] == "Workday", x["order"] % 17, x["order"]))
     # Start independent destination checks as soon as each board returns.
     # All workers share per-host pacing and stop on rate-limit responses.
@@ -725,6 +756,11 @@ def main():
                 recovered += 1
             elif row["verification"] == "Expired":
                 row.update(state="Expired")
+    try:
+        data["community"] = community()
+    except Exception as exc:
+        print("Community unavailable", type(exc).__name__)
+    data["unique"] = sum(j["last"]==stamp[:10] and j["state"]!="Unavailable" for j in data["rows"])
     end = dt.datetime.now(IST)
     data.update(success=end.isoformat(timespec="seconds"), attempt=end.isoformat(timespec="seconds"),
         audit=dict(start=started.isoformat(timespec="seconds"),seconds=round((end-started).total_seconds()),
@@ -735,11 +771,14 @@ def main():
           expired=sum(r["state"]=="Expired" and r["last"]==stamp[:10] for r in data["rows"]),
           mode="Extended Sunday" if deep else "Daily"))
     print(json.dumps(data["audit"]))
-    if (data["connected"] < max(1,previous.get("connected",0)*0.55)
+    if (stamp[:10]!=end.date().isoformat() or data["connected"] < max(1,previous.get("connected",0)*0.55)
         or not data["unique"] or not any(j["state"]=="Active" and j["verified"] for j in data["rows"])
         or len(data["health"])!=len(config)):
         print("Coverage guard: retain last published checkpoint")
         return 1
+    good = {h["name"] for h,_ in batches if h["status"]=="OK"}
+    data["cursors"] = {s["board"]: (s["cursor"] if s["company"]+" · "+s["adapter"]+s.get("track","") in good
+        else previous.get("cursors",{}).get(s["board"],20)) for s in config if s["adapter"]=="Workday"}
     write(ledger, index)
     write(target, data)
     print(

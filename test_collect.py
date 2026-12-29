@@ -157,3 +157,28 @@ class DestinationTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class Reliability(unittest.TestCase):
+    def test_retry_and_pagination(self):
+        from unittest.mock import MagicMock
+        answer=MagicMock()
+        answer.__enter__.return_value.read.return_value='{"ok":true}'
+        with patch.object(c.request,"urlopen",side_effect=[TimeoutError(),answer]) as fetch,patch.object(c.time,"sleep"):
+            self.assertTrue(c.get("https://example.org/job")["ok"])
+            self.assertEqual(fetch.call_count,2)
+        with patch.object(c,"get",side_effect=[{"content":[{"id":1}],"totalFound":200},{"content":[],"totalFound":200},{"content":[],"totalFound":0}]) as get:
+            with self.assertRaises(KeyError):
+                list(c.smart({"board":"test"}))
+            self.assertIn("offset=100",get.call_args_list[1].args[0])
+    def test_board_cursor(self):
+        src={"board":"test.wd1.careers","query":"Bangalore","cursor":80}
+        with patch.object(c,"deep",False),patch.object(c,"get",return_value={"jobPostings":[{}],"total":1000}) as get:
+            list(c.workday(src))
+            self.assertEqual([call.args[1]["offset"] for call in get.call_args_list[:3]],[0,80,100])
+            self.assertEqual(src["cursor"],120)
+    def test_community(self):
+        post=dict(id=42,text="Company | Backend Developer | Bengaluru<p>Apply to jobs@example.org",created_at="2027-01-01")
+        with patch.object(c,"get",side_effect=[dict(hits=[dict(author="whoishiring",title="Ask HN: Who is hiring?",objectID=1)]),dict(author="whoishiring",children=[post])]):
+            res=c.community()
+            self.assertEqual(len(res["posts"]),1)
+            self.assertNotIn("@",res["posts"][0]["summary"])
